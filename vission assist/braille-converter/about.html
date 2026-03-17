@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAssist - About</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">👁️ VisionAssist</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+                <a href="#" class="nav-link" onclick="logout(); return false;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <h2>About VisionAssist</h2>
+            <p>Empowering Vision Through Technology</p>
+        </header>
+
+        <div
+            style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 3rem; border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); border: 1px solid rgba(255, 255, 255, 0.5); margin-bottom: 2rem;">
+
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: #667eea; font-size: 1.5rem; margin-bottom: 1rem; font-weight: 800;">🎯 Our Mission
+                </h3>
+                <p style="color: #555; line-height: 1.8; font-size: 1.05rem;">
+                    VisionAssist is dedicated to making digital content accessible to everyone, especially the visually
+                    impaired community.
+                    We provide cutting-edge Braille conversion technology that transforms text, voice, and scanned
+                    documents into readable Braille format.
+                </p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: #667eea; font-size: 1.5rem; margin-bottom: 1rem; font-weight: 800;">✨ Key Features
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div
+                        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 15px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📝</div>
+                        <h4 style="margin-bottom: 0.5rem;">Text Input</h4>
+                        <p>Type or paste text in English or Hindi and convert instantly to Braille</p>
+                    </div>
+                    <div
+                        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 15px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎤</div>
+                        <h4 style="margin-bottom: 0.5rem;">Voice Input</h4>
+                        <p>Speak in English or Hindi, and our AI converts your speech to Braille</p>
+                    </div>
+                    <div
+                        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 15px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📸</div>
+                        <h4 style="margin-bottom: 0.5rem;">Document Scanning</h4>
+                        <p>Upload images of documents, extract text with OCR, and convert to Braille</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: #667eea; font-size: 1.5rem; margin-bottom: 1rem; font-weight: 800;">🌍 Language
+                    Support</h3>
+                <p style="color: #555; line-height: 1.8; font-size: 1.05rem;">
+                    Currently supporting English (Grades 1, 2, 3) and Hindi with full Unicode Braille character
+                    mappings.
+                    More languages coming soon!
+                </p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: #667eea; font-size: 1.5rem; margin-bottom: 1rem; font-weight: 800;">🔧 Technology</h3>
+                <p style="color: #555; line-height: 1.8; font-size: 1.05rem;">
+                    Built with modern web technologies including HTML5, CSS3, JavaScript ES6, Web APIs (Speech,
+                    FileReader, Clipboard),
+                    and Tesseract.js for advanced OCR capabilities. 100% client-side processing for maximum privacy and
+                    speed.
+                </p>
+            </div>
+
+            <div
+                style="background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%); padding: 2rem; border-radius: 15px; border-left: 5px solid #667eea;">
+                <h3 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 800;">💡 Did You Know?
+                </h3>
+                <p style="color: #555; line-height: 1.8; font-size: 1.05rem;">
+                    Braille is a tactile writing system used by blind and visually impaired people. It was invented in
+                    1824 by Louis Braille
+                    and remains the most important literacy tool for the blind community worldwide. VisionAssist brings
+                    this essential tool into the digital age!
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem;">Ready to Convert?</h3>
+            <a href="index.html"
+                style="display: inline-block; padding: 1rem 2.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);"
+                onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 15px 40px rgba(102, 126, 234, 0.5)'"
+                onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 25px rgba(102, 126, 234, 0.3)'">
+                Start Converting →
+            </a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 VisionAssist | Making Digital Content Accessible for Everyone</p>
+    </footer>
+
+    <script>
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('visionassist_loggedIn');
+                localStorage.removeItem('visionassist_user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Check if logged in
+        if (localStorage.getItem('visionassist_loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+
+</html>

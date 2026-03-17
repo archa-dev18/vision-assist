@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAssist - History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .history-item {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .history-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .history-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .history-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .history-section {
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 10px;
+        }
+
+        .history-section h4 {
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .history-text {
+            color: #333;
+            font-size: 1rem;
+            word-wrap: break-word;
+            max-height: 100px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .history-btn {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .history-btn-copy {
+            background: #51cf66;
+            color: white;
+        }
+
+        .history-btn-copy:hover {
+            background: #40c057;
+            transform: translateY(-2px);
+        }
+
+        .history-btn-reuse {
+            background: #4dabf7;
+            color: white;
+        }
+
+        .history-btn-reuse:hover {
+            background: #339af0;
+            transform: translateY(-2px);
+        }
+
+        .history-btn-delete {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .history-btn-delete:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card h4 {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        @media (max-width: 768px) {
+            .history-content {
+                grid-template-columns: 1fr;
+            }
+
+            .history-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .history-actions {
+                width: 100%;
+            }
+
+            .history-btn {
+                flex: 1;
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">👁️ VisionAssist</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="history.html" class="nav-link active">History</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+                <a href="#" class="nav-link" onclick="logout(); return false;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <h2>Conversion History</h2>
+            <p>View and manage your previous conversions</p>
+        </header>
+
+        <div
+            style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); border: 1px solid rgba(255, 255, 255, 0.5);">
+
+            <!-- Statistics -->
+            <div class="stats-summary" id="statsContainer"></div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterHistory('all')">All</button>
+                <button class="filter-btn" onclick="filterHistory('english')">English</button>
+                <button class="filter-btn" onclick="filterHistory('hindi')">Hindi</button>
+                <button class="filter-btn" onclick="filterHistory('text')">Text Input</button>
+                <button class="filter-btn" onclick="filterHistory('voice')">Voice Input</button>
+                <button class="filter-btn" onclick="filterHistory('scan')">Scan Input</button>
+            </div>
+
+            <!-- History List -->
+            <div id="historyContainer"></div>
+
+            <!-- Clear Button -->
+            <div style="text-align: center; margin-top: 2rem;">
+                <button onclick="clearAllHistory()"
+                    style="padding: 0.8rem 2rem; background: #ff6b6b; color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: all 0.3s;">
+                    🗑️ Clear All History
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 VisionAssist | Conversion History</p>
+    </footer>
+
+    <script>
+        let allHistory = [];
+        let currentFilter = 'all';
+
+        // Load history on page load
+        window.addEventListener('DOMContentLoaded', function () {
+            loadHistory();
+            displayHistory();
+            updateStats();
+        });
+
+        function loadHistory() {
+            const saved = localStorage.getItem('visionassist_history');
+            allHistory = saved ? JSON.parse(saved) : [];
+        }
+
+        function saveHistory() {
+            localStorage.setItem('visionassist_history', JSON.stringify(allHistory));
+        }
+
+        function addToHistory(input, output, language, inputType, grade) {
+            const entry = {
+                id: Date.now(),
+                input: input,
+                output: output,
+                language: language,
+                inputType: inputType,
+                grade: grade,
+                timestamp: new Date().toLocaleString(),
+                time: Date.now()
+            };
+            allHistory.unshift(entry);
+            if (allHistory.length > 100) allHistory.pop(); // Keep only last 100
+            saveHistory();
+        }
+
+        function displayHistory() {
+            const container = document.getElementById('historyContainer');
+
+            let filtered = allHistory;
+            if (currentFilter !== 'all') {
+                filtered = allHistory.filter(item => {
+                    if (currentFilter === 'english') return item.language === 'english';
+                    if (currentFilter === 'hindi') return item.language === 'hindi';
+                    if (currentFilter === 'text') return item.inputType === 'text';
+                    if (currentFilter === 'voice') return item.inputType === 'voice';
+                    if (currentFilter === 'scan') return item.inputType === 'scan';
+                    return true;
+                });
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>📭 No conversions yet</p>
+                        <a href="index.html" style="display: inline-block; padding: 0.8rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 12px; font-weight: 700;">
+                            Start Converting →
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="history-item">
+                    <div class="history-header">
+                        <div>
+                            <span class="history-badge">${item.language.toUpperCase()}</span>
+                            <span class="history-badge" style="background: #51cf66; margin-left: 0.5rem;">${item.inputType.toUpperCase()}</span>
+                        </div>
+                        <div class="history-meta">
+                            <span>⏱️ ${item.timestamp}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="history-content">
+                        <div class="history-section">
+                            <h4>Input Text:</h4>
+                            <div class="history-text">${escapeHtml(item.input)}</div>
+                        </div>
+                        <div class="history-section">
+                            <h4>Braille Output:</h4>
+                            <div class="history-text">${escapeHtml(item.output)}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="history-actions">
+                        <button class="history-btn history-btn-copy" onclick="copyOutput('${escapeHtml(item.output).replace(/'/g, "\\'")}')">
+                            📋 Copy Output
+                        </button>
+                        <button class="history-btn history-btn-reuse" onclick="reuseInput('${escapeHtml(item.input).replace(/'/g, "\\'")}')">
+                            🔄 Reuse
+                        </button>
+                        <button class="history-btn history-btn-delete" onclick="deleteHistoryItem(${item.id})">
+                            🗑️ Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const stats = {
+                total: allHistory.length,
+                english: allHistory.filter(h => h.language === 'english').length,
+                hindi: allHistory.filter(h => h.language === 'hindi').length,
+            };
+
+            document.getElementById('statsContainer').innerHTML = `
+                <div class="stat-card">
+                    <h4>Total Conversions</h4>
+                    <p>${stats.total}</p>
+                </div>
+                <div class="stat-card">
+                    <h4>English</h4>
+                    <p>${stats.english}</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Hindi</h4>
+                    <p>${stats.hindi}</p>
+                </div>
+            `;
+        }
+
+        function filterHistory(type) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            displayHistory();
+        }
+
+        function copyOutput(output) {
+            navigator.clipboard.writeText(output).then(() => {
+                alert('✅ Braille output copied to clipboard!');
+            });
+        }
+
+        function reuseInput(input) {
+            localStorage.setItem('reuseText', input);
+            window.location.href = 'index.html';
+        }
+
+        function deleteHistoryItem(id) {
+            if (confirm('Delete this conversion?')) {
+                allHistory = allHistory.filter(item => item.id !== id);
+                saveHistory();
+                displayHistory();
+                updateStats();
+            }
+        }
+
+        function clearAllHistory() {
+            if (confirm('🚨 Clear ALL history? This cannot be undone!')) {
+                allHistory = [];
+                saveHistory();
+                displayHistory();
+                updateStats();
+            }
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('visionassist_loggedIn');
+                localStorage.removeItem('visionassist_user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Check if logged in
+        if (localStorage.getItem('visionassist_loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+
+</html>

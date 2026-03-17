@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAssist - Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">�️ VisionAssist</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="admin.html" class="nav-link active">Admin</a>
+                <a href="#" class="nav-link" onclick="logout(); return false;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <h2>Admin Panel</h2>
+            <p>Configure Braille conversion settings</p>
+        </header>
+
+        <div class="admin-content">
+            <!-- Login Section -->
+            <div id="loginSection" class="admin-section">
+                <h3>🔐 Admin Login</h3>
+                <div class="form-group">
+                    <label for="adminPassword">Password:</label>
+                    <input type="password" id="adminPassword" placeholder="Enter admin password">
+                    <button onclick="adminLogin()" class="btn btn-primary">Login</button>
+                </div>
+                <p id="loginError" class="error-message"></p>
+            </div>
+
+            <!-- Admin Dashboard (Hidden until login) -->
+            <div id="adminDashboard" style="display: none;">
+                <button onclick="adminLogout()" class="btn btn-danger">🚪 Logout</button>
+
+                <div class="admin-panel">
+                    <!-- Braille Settings -->
+                    <div class="admin-section">
+                        <h3>📚 Braille Translation Settings</h3>
+                        <div class="form-group">
+                            <label for="gradeSelect">Braille Grade:</label>
+                            <select id="gradeSelect" onchange="updateSettings()">
+                                <option value="1">Grade 1 (Uncontracted - Letter for letter)</option>
+                                <option value="2" selected>Grade 2 (Contracted - Common contractions)</option>
+                                <option value="3">Grade 3 (Advanced)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="punctuationCheck">Include Punctuation:</label>
+                            <input type="checkbox" id="punctuationCheck" checked onchange="updateSettings()">
+                        </div>
+                        <div class="form-group">
+                            <label for="capitalsCheck">Show Capital Indicators:</label>
+                            <input type="checkbox" id="capitalsCheck" checked onchange="updateSettings()">
+                        </div>
+                    </div>
+
+                    <!-- Language Settings -->
+                    <div class="admin-section">
+                        <h3>🌐 Language Settings</h3>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" value="english" class="language-check" checked
+                                    onchange="updateLanguages()">
+                                English
+                            </label>
+                            <label>
+                                <input type="checkbox" value="hindi" class="language-check" checked
+                                    onchange="updateLanguages()">
+                                Hindi
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Voice Recognition Settings -->
+                    <div class="admin-section">
+                        <h3>🎤 Voice Recognition Settings</h3>
+                        <div class="form-group">
+                            <label for="confidenceLevel">Confidence Threshold:</label>
+                            <input type="range" id="confidenceLevel" min="0" max="1" step="0.1" value="0.5"
+                                onchange="updateSettings()">
+                            <span id="confidenceValue">0.5</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="voiceTimeout">Timeout (seconds):</label>
+                            <input type="number" id="voiceTimeout" value="10" min="5" max="60"
+                                onchange="updateSettings()">
+                        </div>
+                    </div>
+
+                    <!-- OCR Settings -->
+                    <div class="admin-section">
+                        <h3>📸 OCR (Text Recognition) Settings</h3>
+                        <div class="form-group">
+                            <label for="ocrLanguage">OCR Language:</label>
+                            <select id="ocrLanguage" onchange="updateSettings()">
+                                <option value="eng">English</option>
+                                <option value="hin">Hindi</option>
+                                <option value="eng+hin">English + Hindi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Custom Mappings -->
+                    <div class="admin-section">
+                        <h3>⚙️ Custom Braille Mappings</h3>
+                        <button onclick="showMappingEditor()" class="btn btn-primary">Edit Custom Mappings</button>
+                        <div id="mappingEditor" style="display: none;" class="mapping-editor">
+                            <table class="mapping-table">
+                                <tr>
+                                    <th>Character</th>
+                                    <th>Braille</th>
+                                    <th>Action</th>
+                                </tr>
+                                <tbody id="mappingTableBody"></tbody>
+                            </table>
+                            <button onclick="addNewMapping()" class="btn btn-secondary">+ Add Mapping</button>
+                            <button onclick="saveMapping()" class="btn btn-primary">Save Mappings</button>
+                        </div>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="admin-section">
+                        <h3>📊 Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat">
+                                <h4>Total Conversions</h4>
+                                <p id="totalConversions">0</p>
+                            </div>
+                            <div class="stat">
+                                <h4>Text Conversions</h4>
+                                <p id="textConversions">0</p>
+                            </div>
+                            <div class="stat">
+                                <h4>Voice Conversions</h4>
+                                <p id="voiceConversions">0</p>
+                            </div>
+                            <div class="stat">
+                                <h4>Scan Conversions</h4>
+                                <p id="scanConversions">0</p>
+                            </div>
+                        </div>
+                        <button onclick="exportStats()" class="btn btn-secondary">📥 Export Statistics</button>
+                        <button onclick="clearStats()" class="btn btn-danger">🗑️ Clear Statistics</button>
+                    </div>
+
+                    <!-- About -->
+                    <div class="admin-section">
+                        <h3>ℹ️ About</h3>
+                        <p>Braille Converter v1.0</p>
+                        <p>A comprehensive tool for converting text, voice, and scanned documents to Braille.</p>
+                        <p>Supports: English, Hindi</p>
+                        <p>Braille Grade: 1, 2, 3</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 VisionAssist | Admin Panel</p>
+    </footer>
+
+    <script src="js/braille.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        // Check if user is logged in
+        if (localStorage.getItem('visionassist_loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('visionassist_loggedIn');
+                localStorage.removeItem('visionassist_user');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

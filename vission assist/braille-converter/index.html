@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAssist - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">�️ VisionAssist</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+                <a href="#" class="nav-link" onclick="logout(); return false;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <h2>Convert to Braille</h2>
+            <p>Your Vision. Our Conversion. Text, Voice & Scan</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('text')">📝 Text Input</button>
+            <button class="tab-btn" onclick="switchTab('scan')">📸 Scan/Upload</button>
+            <button class="tab-btn" onclick="switchTab('voice')">🎤 Voice Input</button>
+        </div>
+
+        <!-- Text Input Tab -->
+        <div id="text" class="tab-content active">
+            <div class="form-group">
+                <label for="textInput">Enter Text:</label>
+                <textarea id="textInput" placeholder="Type text (English or Hindi)..." rows="6"></textarea>
+                <div class="language-selector">
+                    <label>Language:</label>
+                    <select id="textLanguage">
+                        <option value="english">English</option>
+                        <option value="hindi">Hindi</option>
+                    </select>
+                </div>
+                <button onclick="convertText()" class="btn btn-primary">Convert to Braille</button>
+            </div>
+
+            <div id="textResult" class="result-section" style="display: none;">
+                <h3>Braille Output:</h3>
+                <div id="brailleOutput" class="braille-display"></div>
+                <button onclick="copyToClipboard('brailleOutput')" class="btn btn-secondary">📋 Copy</button>
+                <button onclick="downloadBraille()" class="btn btn-secondary">⬇️ Download</button>
+            </div>
+        </div>
+
+        <!-- Scan/Upload Tab -->
+        <div id="scan" class="tab-content">
+            <div class="form-group">
+                <label for="fileInput">Upload or Scan Document:</label>
+                <input type="file" id="fileInput" accept="image/*" onchange="handleFileUpload(event)">
+                <button onclick="document.getElementById('fileInput').click()" class="btn btn-primary">Choose
+                    File</button>
+
+                <div id="scanPreview" class="preview" style="display: none;">
+                    <img id="previewImage" alt="Preview">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Extracted Text:</label>
+                <textarea id="extractedText" placeholder="Extracted text will appear here..." rows="4"
+                    readonly></textarea>
+                <div class="language-selector">
+                    <label>Language:</label>
+                    <select id="scanLanguage">
+                        <option value="english">English</option>
+                        <option value="hindi">Hindi</option>
+                    </select>
+                </div>
+                <button onclick="convertScanText()" class="btn btn-primary">Convert to Braille</button>
+            </div>
+
+            <div id="scanResult" class="result-section" style="display: none;">
+                <h3>Braille Output from Scan:</h3>
+                <div id="scanBrailleOutput" class="braille-display"></div>
+                <button onclick="copyToClipboard('scanBrailleOutput')" class="btn btn-secondary">📋 Copy</button>
+                <button onclick="downloadBraille()" class="btn btn-secondary">⬇️ Download</button>
+            </div>
+        </div>
+
+        <!-- Voice Input Tab -->
+        <div id="voice" class="tab-content">
+            <div class="form-group">
+                <label>Select Language:</label>
+                <select id="voiceLanguage">
+                    <option value="en-US">English</option>
+                    <option value="hi-IN">Hindi</option>
+                </select>
+            </div>
+
+            <div class="voice-controls">
+                <button id="startBtn" onclick="startListening()" class="btn btn-primary">🎤 Start Listening</button>
+                <button id="stopBtn" onclick="stopListening()" class="btn btn-warning" style="display: none;">⏹️ Stop
+                    Listening</button>
+                <button id="clearVoiceBtn" onclick="clearVoiceInput()" class="btn btn-secondary">🗑️ Clear</button>
+            </div>
+
+            <div class="form-group">
+                <label>Recognized Speech:</label>
+                <textarea id="voiceText" placeholder="Your speech will appear here..." rows="6" readonly></textarea>
+                <p id="voiceStatus" class="status-message"></p>
+                <button onclick="convertVoiceText()" class="btn btn-primary">Convert to Braille</button>
+            </div>
+
+            <div id="voiceResult" class="result-section" style="display: none;">
+                <h3>Braille Output from Voice:</h3>
+                <div id="voiceBrailleOutput" class="braille-display"></div>
+                <button onclick="copyToClipboard('voiceBrailleOutput')" class="btn btn-secondary">📋 Copy</button>
+                <button onclick="downloadBraille()" class="btn btn-secondary">⬇️ Download</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 VisionAssist | Accessible Technology for Everyone</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="js/braille.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Check if user is logged in
+        if (localStorage.getItem('visionassist_loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('visionassist_loggedIn');
+                localStorage.removeItem('visionassist_user');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

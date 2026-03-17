@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braille Converter - Quick Start</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .feature-list li {
+            color: #555;
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .info-box strong {
+            color: #667eea;
+        }
+
+        .steps {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .step {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .step strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔤 Braille Converter</h1>
+
+        <div class="section">
+            <h2>Welcome!</h2>
+            <p>Thank you for downloading the Braille Converter! This is a comprehensive web-based tool for converting
+                text, voice, and scanned documents to Braille.</p>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Quick Start</h2>
+            <div class="steps">
+                <div class="step">
+                    <strong>Step 1: Open the Application</strong>
+                    <p>Double-click <code>index.html</code> or open it in your web browser</p>
+                </div>
+                <div class="step">
+                    <strong>Step 2: Choose Your Input Method</strong>
+                    <p>Select from: Text Input, Voice Recognition, or Scan/Upload</p>
+                </div>
+                <div class="step">
+                    <strong>Step 3: Convert to Braille</strong>
+                    <p>Click the convert button and see the Braille output instantly</p>
+                </div>
+                <div class="step">
+                    <strong>Step 4: Download or Copy</strong>
+                    <p>Copy to clipboard or download the Braille as a text file</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✨ Features</h2>
+            <ul class="feature-list">
+                <li>Text to Braille conversion (English & Hindi)</li>
+                <li>Voice to Braille (using speech recognition)</li>
+                <li>Scan/Upload documents for OCR and conversion</li>
+                <li>Multiple Braille grades (1, 2, 3)</li>
+                <li>Admin panel for configuration</li>
+                <li>Statistics tracking</li>
+                <li>Custom character mappings</li>
+                <li>No internet required (works offline)</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>📖 Using the Features</h2>
+
+            <h3 style="color: #667eea; margin-top: 20px;">📝 Text Input</h3>
+            <p>Type or paste English or Hindi text, select the language, and click "Convert to Braille".</p>
+
+            <h3 style="color: #667eea; margin-top: 20px;">🎤 Voice Input</h3>
+            <p>Click "Start Listening", speak clearly into your microphone (English or Hindi), and the speech will be
+                converted to Braille automatically.</p>
+
+            <h3 style="color: #667eea; margin-top: 20px;">📸 Scan/Upload</h3>
+            <p>Upload an image of a document. The text will be extracted and converted to Braille.</p>
+
+            <h3 style="color: #667eea; margin-top: 20px;">👨‍💼 Admin Panel</h3>
+            <p>Access the admin panel to configure settings, manage languages, and view statistics.</p>
+            <div class="highlight">
+                <strong>Default Admin Password:</strong> <code>admin123</code>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌐 Browser Compatibility</h2>
+            <ul class="feature-list">
+                <li>Chrome/Edge - Full support ✓</li>
+                <li>Safari - Mostly supported ✓</li>
+                <li>Firefox - Text & Scan only (no voice)</li>
+                <li>Mobile browsers - Responsive design ✓</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>📚 Braille Support</h2>
+            <p><strong>Languages:</strong> English, Hindi</p>
+            <p><strong>Grades:</strong></p>
+            <ul class="feature-list">
+                <li>Grade 1 - Letter by letter</li>
+                <li>Grade 2 - With contractions</li>
+                <li>Grade 3 - Advanced</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <strong>Important Note:</strong> The admin password is stored locally in your browser. For production use,
+            implement proper backend authentication.
+        </div>
+
+        <div class="section">
+            <h2>💡 Tips</h2>
+            <ul class="feature-list">
+                <li>The app works completely offline - no internet needed</li>
+                <li>Your data is stored locally in your browser</li>
+                <li>Use the admin panel to customize Braille mappings</li>
+                <li>Enable/disable languages in admin settings</li>
+                <li>Track your conversion statistics</li>
+            </ul>
+        </div>
+
+        <div class="button-group">
+            <a href="index.html" class="btn btn-primary">🏠 Go to Home</a>
+            <a href="admin.html" class="btn btn-secondary">👨‍💼 Go to Admin</a>
+        </div>
+
+        <div class="section" style="margin-top: 40px;">
+            <h2>❓ Need Help?</h2>
+            <p>Check the README.md file for detailed documentation and troubleshooting guide.</p>
+            <p>For technical issues, check the browser console (F12) for error messages.</p>
+        </div>
+
+        <div class="footer">
+            <p>🔤 Braille Converter v1.0 | Made with ❤️ for accessibility</p>
+            <p>© 2026 | All rights reserved</p>
+        </div>
+    </div>
+</body>
+
+</html>

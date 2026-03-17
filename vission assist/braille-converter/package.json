@@ -1,0 +1,35 @@
+{
+    "name": "braille-converter",
+    "version": "1.0.0",
+    "description": "A comprehensive web-based Braille conversion tool supporting text, voice, and document scanning",
+    "main": "index.html",
+    "scripts": {
+        "start": "python -m http.server 8000 || python -m SimpleHTTPServer 8000",
+        "server": "http-server -p 8000",
+        "dev": "concurrently \"npm run server\" \"npm run watch\"",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "braille",
+        "accessibility",
+        "conversion",
+        "text-to-braille",
+        "voice-to-braille",
+        "ocr",
+        "speech-recognition"
+    ],
+    "author": "Your Name",
+    "license": "MIT",
+    "devDependencies": {
+        "concurrently": "^7.0.0",
+        "http-server": "^14.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/yourusername/braille-converter"
+    },
+    "bugs": {
+        "url": "https://github.com/yourusername/braille-converter/issues"
+    },
+    "homepage": "https://github.com/yourusername/braille-converter#readme"
+}

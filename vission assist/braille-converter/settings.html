@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAssist - Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">👁️ VisionAssist</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="settings.html" class="nav-link active">Settings</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+                <a href="#" class="nav-link" onclick="logout(); return false;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <h2>Settings</h2>
+            <p>Customize Your VisionAssist Experience</p>
+        </header>
+
+        <div
+            style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); border: 1px solid rgba(255, 255, 255, 0.5);">
+
+            <!-- Braille Grade Settings -->
+            <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 2px solid #e5e7eb;">
+                <h3 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 800;">📖 Braille Grade
+                    Settings</h3>
+                <div class="form-group" style="background: transparent; padding: 0; box-shadow: none;">
+                    <label for="brailleGrade" style="margin-bottom: 1rem;">Select Braille Grade:</label>
+                    <select id="brailleGrade" onchange="saveBrailleGrade()"
+                        style="width: 100%; padding: 0.8rem; border: 2px solid #e5e7eb; border-radius: 12px; font-family: inherit; font-size: 1rem;">
+                        <option value="1">Grade 1 - Full Braille (All Characters)</option>
+                        <option value="2">Grade 2 - Contracted Braille (With Contractions)</option>
+                        <option value="3">Grade 3 - Advanced Contractions</option>
+                    </select>
+                    <p style="margin-top: 1rem; color: #666; font-size: 0.95rem;">
+                        <strong>Grade 1:</strong> Full Braille with every character represented separately<br>
+                        <strong>Grade 2:</strong> Contracted Braille with common letter combinations<br>
+                        <strong>Grade 3:</strong> Advanced contractions for faster reading
+                    </p>
+                </div>
+            </div>
+
+            <!-- Language Settings -->
+            <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 2px solid #e5e7eb;">
+                <h3 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 800;">🌐 Language
+                    Preferences</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <label
+                        style="display: flex; align-items: center; padding: 1rem; background: #f9fafb; border-radius: 12px; cursor: pointer; transition: all 0.3s;">
+                        <input type="checkbox" id="langEnglish" checked onchange="saveLanguages()"
+                            style="margin-right: 1rem; width: 20px; height: 20px;">
+                        <span style="font-weight: 600;">English</span>
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; padding: 1rem; background: #f9fafb; border-radius: 12px; cursor: pointer; transition: all 0.3s;">
+                        <input type="checkbox" id="langHindi" checked onchange="saveLanguages()"
+                            style="margin-right: 1rem; width: 20px; height: 20px;">
+                        <span style="font-weight: 600;">Hindi (हिंदी)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Voice Settings -->
+            <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 2px solid #e5e7eb;">
+                <h3 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 800;">🎤 Voice Settings
+                </h3>
+                <div class="form-group" style="background: transparent; padding: 0; box-shadow: none;">
+                    <label for="voiceGender" style="margin-bottom: 1rem;">Voice Gender:</label>
+                    <select id="voiceGender" onchange="saveVoiceSettings()"
+                        style="width: 100%; padding: 0.8rem; border: 2px solid #e5e7eb; border-radius: 12px; font-family: inherit; font-size: 1rem; margin-bottom: 1.5rem;">
+                        <option value="default">Default</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="form-group" style="background: transparent; padding: 0; box-shadow: none;">
+                    <label for="voiceSpeed" style="margin-bottom: 1rem;">Speech Recognition Speed:</label>
+                    <input type="range" id="voiceSpeed" min="0.5" max="2" step="0.1" value="1"
+                        onchange="saveVoiceSettings()" style="width: 100%; cursor: pointer;">
+                    <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">Current: <span
+                            id="speedValue">1x</span></p>
+                </div>
+            </div>
+
+            <!-- Accessibility Settings -->
+            <div style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 2px solid #e5e7eb;">
+                <h3 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 800;">♿ Accessibility
+                </h3>
+                <div style="display: grid; gap: 1rem;">
+                    <label
+                        style="display: flex; align-items: center; padding: 1rem; background: #f9fafb; border-radius: 12px; cursor: pointer;">
+                        <input type="checkbox" id="darkMode" onchange="toggleDarkMode()"
+                            style="margin-right: 1rem; width: 20px; height: 20px;">
+                        <span style="font-weight: 600;">Dark Mode (Coming Soon)</span>
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; padding: 1rem; background: #f9fafb; border-radius: 12px; cursor: pointer;">
+                        <input type="checkbox" id="largeFont" onchange="toggleLargeFont()"
+                            style="margin-right: 1rem; width: 20px; height: 20px;">
+                        <span style="font-weight: 600;">Large Font Size</span>
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; padding: 1rem; background: #f9fafb; border-radius: 12px; cursor: pointer;">
+                        <input type="checkbox" id="highContrast" onchange="toggleHighContrast()"
+                            style="margin-right: 1rem; width: 20px; height: 20px;">
+                        <span style="font-weight: 600;">High Contrast Mode</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Data & Privacy -->
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 800;">🔒 Data & Privacy
+                </h3>
+                <div
+                    style="background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%); padding: 1.5rem; border-radius: 15px; border-left: 5px solid #667eea; margin-bottom: 1rem;">
+                    <p style="color: #555; line-height: 1.8; font-size: 0.95rem;">
+                        ✅ <strong>100% Client-Side Processing:</strong> All conversions happen in your browser. No data
+                        is sent to any server.<br>
+                        ✅ <strong>No Tracking:</strong> We don't track your usage or collect personal information.<br>
+                        ✅ <strong>Offline Capable:</strong> VisionAssist works even without an internet connection
+                        (except OCR scanning).
+                    </p>
+                </div>
+                <button onclick="clearData()"
+                    style="padding: 0.8rem 1.5rem; background: #ff6b6b; color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: all 0.3s;">
+                    Clear All Stored Data
+                </button>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <p style="color: white; font-size: 1rem;">Settings are saved automatically to your browser</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 VisionAssist | Settings</p>
+    </footer>
+
+    <script>
+        // Load settings on page load
+        window.addEventListener('DOMContentLoaded', function () {
+            const grade = localStorage.getItem('brailleGrade') || '2';
+            document.getElementById('brailleGrade').value = grade;
+
+            const speedValue = localStorage.getItem('voiceSpeed') || '1';
+            document.getElementById('voiceSpeed').value = speedValue;
+            document.getElementById('speedValue').textContent = speedValue + 'x';
+
+            const largeFont = localStorage.getItem('largeFont') === 'true';
+            document.getElementById('largeFont').checked = largeFont;
+            if (largeFont) toggleLargeFont();
+        });
+
+        function saveBrailleGrade() {
+            const grade = document.getElementById('brailleGrade').value;
+            localStorage.setItem('brailleGrade', grade);
+            alert('Braille grade preference saved!');
+        }
+
+        function saveLanguages() {
+            const english = document.getElementById('langEnglish').checked;
+            const hindi = document.getElementById('langHindi').checked;
+            localStorage.setItem('langEnglish', english);
+            localStorage.setItem('langHindi', hindi);
+        }
+
+        function saveVoiceSettings() {
+            const gender = document.getElementById('voiceGender').value;
+            const speed = document.getElementById('voiceSpeed').value;
+            document.getElementById('speedValue').textContent = speed + 'x';
+            localStorage.setItem('voiceGender', gender);
+            localStorage.setItem('voiceSpeed', speed);
+        }
+
+        function toggleDarkMode() {
+            alert('Dark Mode coming in the next update!');
+        }
+
+        function toggleLargeFont() {
+            const isEnabled = document.getElementById('largeFont').checked;
+            localStorage.setItem('largeFont', isEnabled);
+            if (isEnabled) {
+                document.body.style.fontSize = '18px';
+            } else {
+                document.body.style.fontSize = '16px';
+            }
+        }
+
+        function toggleHighContrast() {
+            alert('High Contrast Mode coming soon!');
+        }
+
+        function clearData() {
+            if (confirm('Are you sure? This will clear all stored data including conversions and settings.')) {
+                localStorage.clear();
+                alert('All data cleared!');
+                location.reload();
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('visionassist_loggedIn');
+                localStorage.removeItem('visionassist_user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Check if logged in
+        if (localStorage.getItem('visionassist_loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+
+</html>
